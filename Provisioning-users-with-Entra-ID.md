@@ -27,6 +27,7 @@ By default:
 
 * **Groups** are **hard deleted** from Entra ID using a **DELETE** request when removed from the app.
 * **Users** are **marked as inactive** using a **PATCH** request instead of being deleted.
+
 This API accounts for these behaviors.
 
 
