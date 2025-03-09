@@ -13,3 +13,5 @@ Navigate back to **Overview**, and start provisioning. Provisioning will happen 
 You can also click **Provision on demand** in the side menu and provision users and groups at your own chosen time. Group members must be provisioned the normal way.
 
 ## Deleting users and groups
+
+By default, Entra ID will hard delete groups with a **DELETE** verb if you remove groups from the app. With users, it will simply mark them as not active with a **PATCH** verb instead.
