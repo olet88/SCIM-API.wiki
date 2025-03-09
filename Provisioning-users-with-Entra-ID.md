@@ -14,4 +14,8 @@ You can also click **Provision on demand** in the side menu and provision users 
 
 ## Deleting users and groups
 
-By default, Entra ID will hard delete groups with a **DELETE** verb if you remove groups from the app. With users, it will simply mark them as not active with a **PATCH** verb instead.
+By default, Entra ID will hard delete groups with a **DELETE** verb if you remove groups from the app. With users, it will simply mark them as not active with a **PATCH** verb instead. This API will account for that.
+
+## SCIM provisioning is one-way
+
+User provisioning from Entra ID is one-way; Entra ID cannot directly handle users being added back with a **POST** request without GraphAPI.
