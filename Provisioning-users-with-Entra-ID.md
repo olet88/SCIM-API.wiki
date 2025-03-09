@@ -4,4 +4,4 @@ To get started, navigate to Entra ID and create a new **enterprise app** as show
 
 ![image](https://github.com/user-attachments/assets/9204f8f9-45dc-468a-94b6-c55f1c239f28)
 
-In this example, I simply named the app "scimTest". Under **Manage** in the side menu, select **Provisioning**. Now enter your tenant URL. This has to be suffixed by "Scim/V2".
+In this example, I simply named the app "scimTest". Under **Manage** in the side menu, select **Provisioning**. Now enter your tenant URL. This has to be suffixed by "Scim/V2". If your app uses proper authentication (as it should in production!) you also enter the secret token here. This will be included in the header for all requests.
