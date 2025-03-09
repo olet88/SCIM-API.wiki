@@ -4,6 +4,6 @@ To get started, navigate to Entra ID and create a new **enterprise app** as show
 
 ![image](https://github.com/user-attachments/assets/9204f8f9-45dc-468a-94b6-c55f1c239f28)
 
-In this example, I simply named the app "scimTest". Under **Manage** in the side menu, select **Provisioning**. Now enter your tenant URL. This has to be suffixed by "Scim/V2". If your app uses proper authentication (as it should in production!) you also enter the secret token here. This will be included in the header for all requests.
+In this example, I simply named the app "scimTest". Under **Manage** in the side menu, select **Provisioning**. Now enter your tenant URL. This has to be suffixed by "Scim/V2". If your app uses proper authentication (as it should in production!) you also enter the secret token here. This will be included in the header for all requests. You can test the connection after inputing these variables, after which you can save. An example URL if you use NGrok to test locally, is https://4e43-2a55-799-487-7600-1d15-58nr-7392-28a0.ngrok-free.app/scim/v2.
 
-An example URL if you use NGrok to test locally, is https://4e43-2a55-799-487-7600-1d15-58nr-7392-28a0.ngrok-free.app/scim/v2
+Navigate back to **Overview**, and start provisioning. Provisioning will happen in 40 minute cycles; this is because of a technical limitation in Entra ID. If you haven't already added users and groups, click "Users and groups" in the side menu. Groups and users will be added with a **POST** verb, while group members are always added later with a **PATCH** verb.
