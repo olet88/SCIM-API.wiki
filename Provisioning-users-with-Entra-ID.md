@@ -1,21 +1,32 @@
-Provisioning users work the same way regardless of the approach you use. Provisioning is one-way; IE that you can only provision from Entra ID to your app, not the other way around.
+User provisioning works the same way regardless of the approach you choose. It is **one-way**, meaning you can only provision users from **Entra ID to your application**, not the other way around.
 
-To get started, navigate to Entra ID and create a new **enterprise app** as shown in the menu below:
+### Getting Started
+To begin, navigate to **Entra ID** and create a new e**nterprise application** as shown in the menu below:
 
 ![image](https://github.com/user-attachments/assets/9204f8f9-45dc-468a-94b6-c55f1c239f28)
 
 ## Adding users and groups
 
-In this example, I simply named the app "scimTest". Under **Manage** in the side menu, select **Provisioning**. Now enter your tenant URL. This has to be suffixed by "Scim/V2". If your app uses proper authentication (as it should in production!) you also enter the secret token here. This will be included in the header for all requests. You can test the connection after inputing these variables, after which you can save. An example URL if you use NGrok to test locally, is https://4e43-2a55-799-487-7600-1d15-58nr-7392-28a0.ngrok-free.app/scim/v2.
+For this example, we’ll name the app **"scimTest"**. Under the **Manage **section in the side menu, select **Provisioning**.
 
-Navigate back to **Overview**, and start provisioning. Provisioning will happen in 40 minute cycles; this is because of a technical limitation in Entra ID. If you haven't already added users and groups, click "Users and groups" in the side menu. Groups and users will be added with a **POST** verb, while group members are always added later with a **PATCH** verb.
+1. Enter your **tenant URL**, ensuring it is suffixed with /scim/v2.
+2. If your app uses authentication (which it should in production!), enter the** secret token** here. This token will be included in the headers for all requests.
+3. After inputting these details, **test the connection**, then save the configuration.
 
-You can also click **Provision on demand** in the side menu and provision users and groups at your own chosen time. Group members must be provisioned the normal way.
+An example **tenant URL** when using NGrok for local testing would be:
+https://4e43-2a55-799-487-7600-1d15-58nr-7392-28a0.ngrok-free.app/scim/v2.
+
+Once configured, navigate back to **Overview** and start provisioning. Provisioning runs in **40-minute cycles** due to a technical limitation in Entra ID. To add users and groups, click **Users and groups** in the side menu.
+
+Groups and users are sent from Entra ID to the API using a **POST** request, while group members are always sent later with a **PATCH **request.
+You can also manually provision users and groups at any time using **Provision on demand** in the side menu. However, group members are only provisioned through the standard cycle. This is another limitation in Entra ID.
 
 ## Deleting users and groups
 
-By default, Entra ID will hard delete groups with a **DELETE** verb if you remove groups from the app. With users, it will simply mark them as not active with a **PATCH** verb instead. This API will account for that.
+By default:
 
-## SCIM provisioning is one-way
+* **Groups** are **hard deleted** from Entra ID using a **DELETE **request when removed from the app.
+* **Users **are **marked as inactive** using a **PATCH **request instead of being deleted.
+This API accounts for these behaviors.
 
-User provisioning from Entra ID is one-way; Entra ID cannot directly handle users being added back with a **POST** request without GraphAPI.
+
